@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UTFG 排班系統 Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>UTFG 工作團隊排班系統</h1>
+      <p>Prototype｜資料儲存在瀏覽器 localStorage，可匯出／匯入 JSON。</p>
+    </div>
+    <div class="header-actions">
+      <button id="exportJson">匯出資料</button>
+      <label class="file-btn">匯入資料<input id="importJson" type="file" accept="application/json" /></label>
+      <button id="resetDemo" class="secondary">重置範例資料</button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="dashboard">總覽</button>
+    <button class="tab" data-tab="people">人員管理</button>
+    <button class="tab" data-tab="stations">工作站管理</button>
+    <button class="tab" data-tab="schedule">排班管理</button>
+    <button class="tab" data-tab="myshift">個人查詢</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="panel active">
+      <div class="grid cards">
+        <div class="card"><h3>需排班組別</h3><p id="schedulableGroups"></p></div>
+        <div class="card"><h3>人員數</h3><p id="peopleCount"></p></div>
+        <div class="card"><h3>工作站數</h3><p id="stationCount"></p></div>
+        <div class="card"><h3>排班筆數</h3><p id="shiftCount"></p></div>
+      </div>
+      <h2>時數統計</h2>
+      <div id="hoursTable"></div>
+    </section>
+
+    <section id="people" class="panel">
+      <h2>人員管理</h2>
+      <form id="personForm" class="form-grid">
+        <input type="hidden" name="id" />
+        <label>暱稱<input name="name" required placeholder="例如：阿千" /></label>
+        <label>身分<select name="roleType"><option>義工4小時</option><option>義工8小時</option><option>工作人員</option></select></label>
+        <label>所屬組別<select name="group"></select></label>
+        <label>職務層級<select name="level"><option>組員</option><option>小組長</option><option>組長</option></select></label>
+        <label>可支援組別<input name="supportGroups" placeholder="例：服務組、活動組" /></label>
+        <label>備註<input name="note" placeholder="例：可日文支援、不可搬重物" /></label>
+        <button type="submit">儲存人員</button>
+        <button type="button" id="clearPerson" class="secondary">清空</button>
+      </form>
+      <div id="peopleTable"></div>
+    </section>
+
+    <section id="stations" class="panel">
+      <h2>工作站管理</h2>
+      <form id="stationForm" class="form-grid">
+        <input type="hidden" name="id" />
+        <label>工作站名稱<input name="name" required placeholder="例：1F Event Counter" /></label>
+        <label>組別<select name="group"></select></label>
+        <label>地點<input name="location" placeholder="例：1F 官方櫃檯" /></label>
+        <label>需求人數<input name="need" type="number" min="1" value="1" /></label>
+        <label>允許跨組支援<select name="cross"><option value="true">是</option><option value="false">否</option></select></label>
+        <label>工作內容<input name="description" placeholder="簡短說明工作內容" /></label>
+        <button type="submit">儲存工作站</button>
+        <button type="button" id="clearStation" class="secondary">清空</button>
+      </form>
+      <div id="stationsTable"></div>
+    </section>
+
+    <section id="schedule" class="panel">
+      <h2>排班管理</h2>
+      <form id="shiftForm" class="form-grid">
+        <input type="hidden" name="id" />
+        <label>日期<select name="date"></select></label>
+        <label>開始時間<input name="start" type="time" required /></label>
+        <label>結束時間<input name="end" type="time" required /></label>
+        <label>人員<select name="person"></select></label>
+        <label>工作站<select name="station"></select></label>
+        <label>備註<input name="note" placeholder="例：提前10分鐘集合" /></label>
+        <button type="submit">儲存班表</button>
+        <button type="button" id="clearShift" class="secondary">清空</button>
+      </form>
+      <div class="filters">
+        <label>日期篩選<select id="filterDate"><option value="all">全部日期</option></select></label>
+        <label>組別篩選<select id="filterGroup"><option value="all">全部組別</option></select></label>
+        <label>人員搜尋<input id="searchPerson" placeholder="輸入暱稱" /></label>
+      </div>
+      <div id="warnings"></div>
+      <div id="shiftsTable"></div>
+    </section>
+
+    <section id="myshift" class="panel">
+      <h2>工作人員個人查詢</h2>
+      <div class="lookup">
+        <label>選擇或搜尋暱稱<select id="myPerson"></select></label>
+      </div>
+      <div id="myShiftResult"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
